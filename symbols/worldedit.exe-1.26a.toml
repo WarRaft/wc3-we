@@ -1,0 +1,145 @@
+# worldedit.exe 1.26a (build 6059): what's been read of it, by address (its
+# base 0x400000, no relocations: always there). The form is wc3-run's
+# symbols/game.dll-1.26a.toml's.
+
+[module]
+file = "worldedit.exe"
+version = "1.26a"
+base = 0x400000
+
+[[function]]
+at = 0x4023F0
+name = "WinMain"
+
+[[function]]
+at = 0x401AB0
+name = "CWorldEditApp::Begin"
+about = "archives, graphics, the engine"
+
+[[function]]
+at = 0x401CE0
+name = "CWorldEditApp::Run"
+
+[[function]]
+at = 0x41DEA0
+name = "Engine::Loop"
+
+[[function]]
+at = 0x4961B0
+name = "Graphics::Begin"
+about = "fastcall: ECX 0 OpenGL, 1 Direct3D"
+
+[[function]]
+at = 0x4CD2D0
+name = "CArchiveManager::Open"
+about = "War3.mpq, War3X.mpq, locals, War3Patch.mpq"
+
+[[function]]
+at = 0x4D97A0
+name = "CWorldEditFrame::CWorldEditFrame"
+
+[[function]]
+at = 0x4D5BF0
+name = "CWorldEditFrame::OpenMap"
+about = "the menu's, with its errors' texts"
+
+[[function]]
+at = 0x4D47C0
+name = "BatchResave"
+about = "nothing calls it: every map of a folder opened and saved"
+
+[[function]]
+at = 0x4D4A10
+name = "BatchTextureReport"
+
+[[function]]
+at = 0x4B9060
+name = "Progress::Begin"
+about = "no box when [0x83B0D0] is 0"
+
+[[function]]
+at = 0x4B9110
+name = "Progress::End"
+
+[[function]]
+at = 0x4BD140
+name = "Progress::Say"
+
+[[function]]
+at = 0x514150
+name = "CWorld::CWorld"
+about = "thiscall (view, frame), 0x140C bytes"
+
+[[function]]
+at = 0x514030
+name = "CWorld::~CWorld"
+
+[[function]]
+at = 0x513350
+name = "CWorld::Open"
+about = "thiscall (path, 0)"
+
+[[function]]
+at = 0x511160
+name = "CWorld::Save"
+about = "thiscall (path)"
+
+[[function]]
+at = 0x519770
+name = "CLevel::CLevel"
+
+[[function]]
+at = 0x58DDE0
+name = "CLevel::Open"
+about = "why not: [level+0x3A30], 4 to 10"
+
+[[function]]
+at = 0x58E2D0
+name = "CLevel::Save"
+
+[[function]]
+at = 0x58DA30
+name = "CLevel::SaveArchive"
+about = "the files made in Temp\\ put in the archive"
+
+[[function]]
+at = 0x52BD40
+name = "CTerrain::CTerrain"
+
+[[function]]
+at = 0x590110
+name = "CTerrain::Open"
+
+[[function]]
+at = 0x590170
+name = "CTerrain::Save"
+
+[[function]]
+at = 0x5D1BA0
+name = "MapScript::Write"
+about = "war3map.j, section by section"
+
+[[function]]
+at = 0x5CC940
+name = "MapScript::WriteConfig"
+
+[[function]]
+at = 0x5CB900
+name = "MapScript::ControlName"
+about = "1 user, 2 computer, 3 neutral, 4 rescuable"
+
+[[function]]
+at = 0x5CBF30
+name = "MapInfo::PlayerSlot"
+
+[[function]]
+at = 0x5B25A0
+name = "ScriptWriter::CallBegin"
+
+[[function]]
+at = 0x5B2640
+name = "ScriptWriter::CallEnd"
+
+[[function]]
+at = 0x5B34C0
+name = "ScriptWriter::CallIfThere"

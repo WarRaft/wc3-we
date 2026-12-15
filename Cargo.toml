@@ -1,0 +1,15 @@
+[package]
+name = "wc3-we"
+version = "0.0.0"
+edition = "2024"
+description = "Runs the original World Editor 1.26a (worldedit.exe) without its window, in wc3-run's emulator: maps read and written by its own code, to check ours against."
+license = "CC0-1.0"
+
+[dependencies]
+env_logger = "0.11"
+log = "0.4"
+# The x86 emulator, Windows' functions, the loader, hooks.
+wc3-run = { path = "../wc3-run" }
+
+[profile.dev]
+opt-level = 1
