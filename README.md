@@ -7,14 +7,22 @@ the map's files), in place of guesses from maps.
 
 ## At a glance
 
-- `wc3-we save <the game's folder> <map> <to>`: the map opened and saved by
-  World Editor (about 10 s; a big one 40). Nothing is written in the game's
+- `wc3-we save [--over <archive.mpq>] <the game's folder> <map> <to>`: the map
+  opened and saved by World Editor (about 10 s; a big one 40; four minutes for
+  CruiserCommand). `--over`: an archive whose files go over the game's (a
+  changed editor's `UI\TriggerData.txt`). Nothing is written in the game's
   folder: the editor runs in a temporary one, the game's files linked.
 - `WC3WE_TIMEOUT`: seconds it's given (600). `RUST_LOG=wc3_we=info`: its
   steps; `wc3_we=debug`: each window it makes.
 - What the editor would say in a box goes to stderr (`World Editor: ...`);
   a question is answered yes.
 - Failed: exit code 1.
+- A `.w3m` with The Frozen Throne's things in it (Blizzard's `Undead02`) World
+  Editor saves only as a `.w3x`: what `<to>` then holds, whatever its name.
+
+- A whole check of our tools by it: `wc3 check-we` (wc3-rs), by MCP
+  `map_check_we`; they find it in PATH, by `WC3_WE`, or in wc3's data folder
+  (`~/Library/Application Support/wc3/wc3-we`, a link).
 
 ## Rules
 
@@ -33,6 +41,11 @@ the map's files), in place of guesses from maps.
   data all up), a `CWorld` is made, opened and saved as its own unused batch
   (0x4D47C0) does it. The editor runs in a process of its own, as it may end
   however it likes.
+- The map's code isn't checked on a save, as JNGP has it: World Editor's check
+  knows the game's JASS only and turns a vJASS trigger off (`CTriggers::
+  CheckSyntax`, `CheckAll` replaced). So the script has all the map's code.
+- `--over`: opened by Storm over `War3Patch.mpq`, after the game's archives
+  (`CArchiveManager::Open`).
 - `src/headless.rs`: user32, gdi32, opengl32 (no picture), comctl32, the
   shell, COM: given to wc3-run by `win::provide`, asked before its own.
 - `src/controls.rs`: what combo boxes, lists, trees and tabs remember (the
@@ -46,7 +59,9 @@ Opened and saved, the files extracted and compared (2026-12-15):
 | Map | Result |
 |---|---|
 | Kanibals Kitchen, Wild Forest, DeadSoul, Edemium, three-corridors | saved |
-| Black Shield Fortress | not opened: its triggers need a changed `TriggerData.txt`; the editor says so |
+| CruiserCommand | saved, its project's `TriggerData.patch.txt` given with `--over` |
+| Blizzard's 196 (`War3.mpq`, `War3x.mpq`) | saved |
+| Black Shield Fortress | needs a changed `TriggerData.txt` we don't have; the editor says so |
 
 What differs after a save, the rest byte for byte:
 
@@ -63,8 +78,3 @@ Open:
   Whether Windows' World Editor does the same isn't checked (the VM).
 - `SetSoundDuration` is missing for sounds whose length Miles is asked
   (DeadSoul): no sound here. Don't compare sounds' lines.
-- The editor with a map's own `UI\*` (Black Shield Fortress): the changed
-  files to be laid over the game's.
-
-Next: a check over a folder of maps (each file against ours: wc3-build's
-script, the readers' and writers' round trip); the same by MCP.

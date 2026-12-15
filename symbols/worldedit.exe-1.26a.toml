@@ -143,3 +143,267 @@ name = "ScriptWriter::CallEnd"
 [[function]]
 at = 0x5B34C0
 name = "ScriptWriter::CallIfThere"
+
+[[function]]
+at = 0x50C1B0
+name = "CTriggers::CheckSyntax"
+about = "thiscall (trigger, 0 the whole script): the game's JASS alone; not 0 when it's right"
+
+[[function]]
+at = 0x50C3F0
+name = "CTriggers::CheckAll"
+about = "each trigger that's wrong turned off, said so"
+
+[[function]]
+at = 0x5CD320
+name = "MapScript::Validate"
+about = "the script written, then checked; written again without what was wrong"
+
+[[function]]
+at = 0x5CC490
+name = "MapScript::WriteTriggers"
+about = "the custom script code, the triggers, InitCustomTriggers, RunInitializationTriggers"
+
+[[function]]
+at = 0x5CD4A0
+name = "MapScript::WritePlayers"
+about = "InitCustomPlayerSlots, InitCustomTeams, InitAllyPriorities"
+
+[[function]]
+at = 0x5D1400
+name = "MapScript::WriteMain"
+about = "the camera's bounds, the light, the fog, the water's colour, the weather, the sound environment ..."
+
+[[function]]
+at = 0x5CF0C0
+name = "MapScript::WriteGlobals"
+about = "with InitGlobals"
+
+[[function]]
+at = 0x5CED40
+name = "MapScript::WriteRandomGroups"
+
+[[function]]
+at = 0x5D1040
+name = "MapScript::WriteItemTables"
+
+[[function]]
+at = 0x5CE450
+name = "MapScript::WriteSounds"
+
+[[function]]
+at = 0x5D0890
+name = "MapScript::WriteDestructables"
+
+[[function]]
+at = 0x5D04B0
+name = "MapScript::WriteItems"
+
+[[function]]
+at = 0x5CF480
+name = "MapScript::WriteUnits"
+
+[[function]]
+at = 0x5CBF60
+name = "MapScript::WriteRegions"
+
+[[function]]
+at = 0x5CC250
+name = "MapScript::WriteCameras"
+
+[[function]]
+at = 0x5CDC50
+name = "MapScript::WriteUpgrades"
+
+[[function]]
+at = 0x5CE090
+name = "MapScript::WriteTechTree"
+
+[[function]]
+at = 0x5CBDC0
+name = "MapScript::WriteHeader"
+
+# The pathing map, made anew on every save.
+
+[[function]]
+at = 0x5DE990
+name = "PathingMap::Write"
+about = "war3map.wpm"
+
+[[function]]
+at = 0x5DD820
+name = "PathingMap::Cell"
+about = "a cell's layers (bits 1, 2, 4, 8, 0x10, 0x20) as the file's flags (0x2, 0x4, 0x8, 0x20, 0x40, 0x80)"
+
+[[function]]
+at = 0x5DD2A0
+name = "Terrain::PathingAllowed"
+about = "(x, y, what): 0 walking, 1 flying, 2 building, 3 blight, 4 no water, 5 no land; the edge, the water, a special doodad, a cliff or a ramp, the ground texture"
+
+[[function]]
+at = 0x5DC8D0
+name = "PathingTexture::Allows"
+about = "a pixel of a special doodad's texture: 255 forbids"
+
+[[function]]
+at = 0x5DC940
+name = "PathingTexture::Bits"
+about = "a pixel of a placed thing's: red 0x31, green 2, blue 4, any but 0"
+
+[[function]]
+at = 0x5DD8C0
+name = "PathingMap::Add"
+about = "(x, y, layer, bits, on)"
+
+[[function]]
+at = 0x5DCF00
+name = "PathingMap::CellOf"
+
+[[function]]
+at = 0x532D00
+name = "Things::LayPathing"
+about = "a doodad's texture added; a walkable destructable takes the terrain's flags from under it"
+
+[[function]]
+at = 0x532AB0
+name = "Things::PathingTurned"
+about = "its texture turned to the nearest quarter, and the cells it covers"
+
+[[function]]
+at = 0x52DFC0
+name = "QuarterOf"
+
+[[function]]
+at = 0x577B50
+name = "Terrain::UnderSpecial"
+about = "the point's flag 8"
+
+[[function]]
+at = 0x5E99B0
+name = "Terrain::MarkSpecials"
+about = "sets that flag under each special doodad: when one is put or moved, not when a map is opened"
+
+[[function]]
+at = 0x5E9170
+name = "Special::Cells"
+
+[[function]]
+at = 0x5E9450
+name = "Terrain::SpecialAt"
+
+[[function]]
+at = 0x5E9540
+name = "Terrain::SpecialAllows"
+
+[[function]]
+at = 0x5E53B0
+name = "Terrain::WaterAt"
+about = "0 none, 1 shallow, 2 deep (DeepLevelPathing, UI\\MiscData.txt)"
+
+[[function]]
+at = 0x5E7310
+name = "Terrain::LoadWater"
+about = "a row of TerrainArt\\Water.slk (height, impassable ...)"
+
+[[function]]
+at = 0x57DDA0
+name = "Terrain::HeightAt"
+about = "(point, what to count: 1 the cliff's layers, 2 the ramps)"
+
+[[function]]
+at = 0x5FDFA0
+name = "Terrain::PointHeight"
+
+[[function]]
+at = 0x581A40
+name = "Terrain::RampRaise"
+
+[[function]]
+at = 0x5817F0
+name = "Terrain::RampAcross"
+
+[[function]]
+at = 0x5815E0
+name = "Terrain::RampTop"
+
+# The minimap's icons.
+
+[[function]]
+at = 0x595E50
+name = "MinimapIcons::Write"
+about = "war3map.mmp"
+
+[[function]]
+at = 0x595470
+name = "MinimapIcons::PointOf"
+
+# The script's parts.
+
+[[function]]
+at = 0x58C770
+name = "ScriptName"
+about = "the spaces at its end off, any but letters and digits `_`, `u` after a last `_`"
+
+[[function]]
+at = 0x5CC690
+name = "MapScript::OneOf"
+about = "one type of a list to choose from"
+
+[[function]]
+at = 0x5E8700
+name = "RandomType::Parse"
+about = "`Y??level`"
+
+[[function]]
+at = 0x5E8960
+name = "RandomType::ParseGroup"
+about = "`Q`, a random group, its column"
+
+[[function]]
+at = 0x5CB990
+name = "MapScript::AnyOf"
+about = "ChooseRandomItem, or ...Ex when the map's flag 0x8000 says it has items' classes"
+
+[[function]]
+at = 0x5CCE10
+name = "MapScript::Choose"
+about = "RandomDistReset ... RandomDistChoose"
+
+[[function]]
+at = 0x5CCF50
+name = "MapScript::WriteDrops"
+
+[[function]]
+at = 0x5CEB60
+name = "MapScript::WriteRandomUnit"
+
+[[function]]
+at = 0x5E8E70
+name = "ItemSets::Any"
+
+[[function]]
+at = 0x4EDE20
+name = "UnitType::HasAbility"
+about = "by the ability's code"
+
+[[function]]
+at = 0x4EE290
+name = "UnitType::IsBlightedMine"
+
+[[function]]
+at = 0x4EE2D0
+name = "UnitType::IsWaygate"
+
+[[function]]
+at = 0x4EE700
+name = "UnitType::IsMine"
+
+[[function]]
+at = 0x53F310
+name = "PlacedKind"
+about = "0 a unit, 1 a building, 2 an item, 3 a start location"
+
+[[function]]
+at = 0x5C07C0
+name = "TriggerTypeOf"
+about = "a parameter's type by name (VarAsString_Real: a variable's name in quotes)"

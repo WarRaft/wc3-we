@@ -10,14 +10,15 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use wc3_run::cpu::Cpu;
 use wc3_run::{cpu, hook, loader, mem, win};
 
-const USAGE: &str = "wc3-we save <the game's folder> <map> <to>   the map opened and saved by World Editor";
+const USAGE: &str = "wc3-we save [--over <archive.mpq>] <the game's folder> <map> <to>   the map opened and saved by World Editor; the archive's files over the game's (a changed editor's UI\\TriggerData.txt)";
 
 fn main() {
     env_logger::init();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
     let done = match args[..] {
-        ["save", game, map, to] => save(Path::new(game), Path::new(map), Path::new(to)),
+        ["save", game, map, to] => save(Path::new(game), Path::new(map), Path::new(to), None),
+        ["save", "--over", over, game, map, to] => save(Path::new(game), Path::new(map), Path::new(to), Some(Path::new(over))),
         // The editor itself, in a process of its own: it ends as it likes.
         ["save-in", dir, from, to] => save_in(Path::new(dir), from, to),
         _ => Err(USAGE.into()),
@@ -105,9 +106,20 @@ mod at {
     /// `CWorld`: a map opened (path, 0), saved (path).
     pub const WORLD_OPEN: u32 = 0x51_3350;
     pub const WORLD_SAVE: u32 = 0x51_1160;
+    /// `CArchiveManager::Open` (a `fastcall` of one argument).
+    pub const ARCHIVES: u32 = 0x4C_D2D0;
+    /// `CTriggers::CheckSyntax` (`thiscall` (trigger or 0), not 0 when
+    /// it's right).
+    pub const CHECK_SYNTAX: u32 = 0x50_C1B0;
+    /// `CTriggers::CheckAll` (`thiscall`): each trigger wrong, or with no
+    /// `InitTrig_` of its own, turned off.
+    pub const CHECK_ALL: u32 = 0x50_C3F0;
     /// Whether the progress box is shown.
     pub const PROGRESS: u32 = 0x83_B0D0;
 }
+
+/// The archive laid over the game's, in the sandbox.
+const OVER: &str = "over.mpq";
 
 static FRAME: AtomicU32 = AtomicU32::new(0);
 
@@ -119,6 +131,26 @@ fn editor(dir: &Path, then: impl Fn(&mut dyn Cpu, u32) -> Result<(), String> + S
     // OpenGL (0), not Direct3D (1): the one that draws nothing here.
     hook::probe_mut(&mut cpu, at::GRAPHICS, 5, |r| r.ecx = 0).map_err(said)?;
     hook::probe(&mut cpu, at::FRAME_NEW, 7, |r| FRAME.store(r.ecx, Ordering::Relaxed)).map_err(said)?;
+    // The map's code isn't checked (it's the game's JASS only, and a
+    // trigger of vJASS or with no InitTrig_ would be turned off): written as it is, as JNGP has it.
+    hook::replace(&mut cpu, at::CHECK_SYNTAX, 4, std::sync::Arc::new(|_| 1)).map_err(said)?;
+    hook::replace(&mut cpu, at::CHECK_ALL, 0, std::sync::Arc::new(|_| 1)).map_err(said)?;
+    if dir.join(OVER).is_file() {
+        let (original, _) = hook::trampoline(at::ARCHIVES).map_err(said)?;
+        let opened = std::sync::Arc::new(move |c: &mut wc3_run::cpu::Call| {
+            let this = c.ecx;
+            let done = hook::call_fast(c.cpu, original, this, 0, &[]);
+            if let Some(open) = loader::find("storm.dll").and_then(|s| loader::export(s, "#266")) {
+                // Over War3Patch.mpq (8).
+                let handle = win::new_cstr("    ");
+                if c.cpu.call(open, &[win::new_cstr(OVER), 9, 0, handle]) == 0 {
+                    eprintln!("World Editor didn't open the archive to lay over the game's");
+                }
+            }
+            u64::from(done)
+        });
+        hook::replace(&mut cpu, at::ARCHIVES, 0, opened).map_err(said)?;
+    }
     headless::on_idle(move |c| {
         let frame = FRAME.load(Ordering::Relaxed);
         if frame == 0 {
@@ -136,14 +168,15 @@ fn editor(dir: &Path, then: impl Fn(&mut dyn Cpu, u32) -> Result<(), String> + S
 }
 
 /// `map` opened and saved by World Editor as `to`.
-fn save(game: &Path, map: &Path, to: &Path) -> Result<(), String> {
+fn save(game: &Path, map: &Path, to: &Path, over: Option<&Path>) -> Result<(), String> {
     let dir = sandbox(&game.canonicalize().map_err(|e| format!("{}: {e}", game.display()))?)?;
     let ext = map.extension().unwrap_or_default().to_string_lossy().to_ascii_lowercase();
     let (from, made) = (format!("in.{ext}"), format!("out.{ext}"));
     let done = std::fs::copy(map, dir.join(&from))
         .map_err(|e| format!("{}: {e}", map.display()))
+        .and_then(|_| over.map_or(Ok(0), |o| std::fs::copy(o, dir.join(OVER)).map_err(|e| format!("{}: {e}", o.display()))))
         .and_then(|_| child(&["save-in".as_ref(), dir.as_os_str(), from.as_ref(), made.as_ref()]))
-        .and_then(|_| std::fs::copy(dir.join(&made), to).map_err(|e| format!("{}: {e}", to.display())));
+        .and_then(|_| std::fs::copy([dir.join(&made), dir.join("out.w3x")].iter().find(|p| p.is_file()).unwrap_or(&dir.join(&made)), to).map_err(|e| format!("{}: {e}", to.display())));
     // Only links to the game's files, and copies.
     let _ = std::fs::remove_dir_all(&dir);
     done.map(|_| println!("{}", to.display()))
@@ -166,9 +199,18 @@ fn save_in(dir: &Path, from: &str, to: &str) -> Result<(), String> {
             return Err("World Editor didn't open the map".to_string());
         }
         log::info!("saving {to}");
-        if hook::call_fast(cpu, at::WORLD_SAVE, world, 0, &[guest(&to)]) == 0 {
-            return Err("World Editor didn't save the map".to_string());
+        if hook::call_fast(cpu, at::WORLD_SAVE, world, 0, &[guest(&to)]) != 0 {
+            return Ok(());
         }
-        Ok(())
+        // A .w3m with The Frozen Throne's things (Blizzard's Undead02) is
+        // a .w3x to it, whatever name is asked.
+        if let Some(name) = to.strip_suffix(".w3m") {
+            let to = format!("{name}.w3x");
+            log::info!("saving {to}");
+            if hook::call_fast(cpu, at::WORLD_SAVE, world, 0, &[guest(&to)]) != 0 {
+                return Ok(());
+            }
+        }
+        Err("World Editor didn't save the map".to_string())
     })
 }
