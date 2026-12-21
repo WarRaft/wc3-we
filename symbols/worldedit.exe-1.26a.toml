@@ -407,3 +407,51 @@ about = "0 a unit, 1 a building, 2 an item, 3 a start location"
 at = 0x5C07C0
 name = "TriggerTypeOf"
 about = "a parameter's type by name (VarAsString_Real: a variable's name in quotes)"
+
+# Where a thing can be put.
+
+[[function]]
+at = 0x53FED0
+name = "Unit::Snap"
+about = "(height, width of its texture, angle, place): the 64 grid from the map's corner, 32 off where half a side is odd; the angle 270. Buildings and start locations"
+
+[[function]]
+at = 0x5430A0
+name = "Units::Settle"
+about = "an item's angle, a building's and a start location's Unit::Snap"
+
+[[function]]
+at = 0x53F830
+name = "UnitPrevented"
+about = "(layer, type, ...): a building: flying always, blight never, else its preventPlace; an item: walking; a start location: building"
+
+[[function]]
+at = 0x544510
+name = "Units::CanPlace"
+about = "in bounds, nothing met, the layers of UnitPrevented under it, 750 between a gold mine and a town hall"
+
+[[function]]
+at = 0x53CE90
+name = "Doodads::CanPlace"
+
+[[function]]
+at = 0x534880
+name = "Things::Meet"
+about = "two things: circles without textures, else any colour of both on one cell"
+
+[[function]]
+at = 0x534EF0
+name = "Things::MeetsAny"
+
+[[function]]
+at = 0x5337A0
+name = "Things::TexturesMeet"
+
+[[function]]
+at = 0x5DEDE0
+name = "PathingMap::AnyOf"
+about = "(rectangle, layers, mask): has a cell of it one of the layers"
+
+[[function]]
+at = 0x52DF20
+name = "World::InBounds"
