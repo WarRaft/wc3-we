@@ -433,11 +433,27 @@ about = "in bounds, nothing met, the layers of UnitPrevented under it, 750 betwe
 [[function]]
 at = 0x53CE90
 name = "Doodads::CanPlace"
+about = "in bounds, nothing met, on a cliff or water only a type that may (onCliffs, onWater)"
+
+[[function]]
+at = 0x536190
+name = "Things::CanPlace"
+about = "in bounds and nothing met"
+
+[[function]]
+at = 0x535430
+name = "Things::Place"
+about = "a new thing made; flag 2 to CanPlace while Shift is held"
+
+[[function]]
+at = 0x41A1E0
+name = "IsKeyDown"
+about = "(key): 0 is Shift"
 
 [[function]]
 at = 0x534880
 name = "Things::Meet"
-about = "two things: circles without textures, else any colour of both on one cell"
+about = "two things: circles without textures, else any colour of both on one cell; with flag 2 (Shift held) two doodads only within 25.6"
 
 [[function]]
 at = 0x534EF0
