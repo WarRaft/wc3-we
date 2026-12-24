@@ -192,7 +192,7 @@ fn control(c: &mut Call) -> u32 {
 fn create(c: &mut Call) -> u64 {
     let a = c.args();
     let name = window::class_name(a[1]);
-    let system = Class { proc_: 0, style: 0, instance: 0, extra: 0, cursor: 0 };
+    let system = Class { name: name.clone(), proc_: 0, style: 0, instance: 0, extra: 0, cursor: 0 };
     let mut class = window::class(&name).unwrap_or(system);
     if class.proc_ == 0 {
         log::debug!("CreateWindowEx: {name}, the system's");

@@ -1398,6 +1398,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "jass-state"
+version = "0.1.0"
+dependencies = [
+ "jass-rs",
+ "jass-vm",
+ "parser-rs",
+ "serde_json",
+ "wc3-build",
+]
+
+[[package]]
 name = "jass-vm"
 version = "0.1.0"
 
@@ -1659,6 +1670,14 @@ checksum = "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98"
 dependencies = [
  "cfg-if",
  "digest 0.11.3",
+]
+
+[[package]]
+name = "mdx-rs"
+version = "0.1.0"
+dependencies = [
+ "parser-rs",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -2956,7 +2975,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "storm-rs"
 version = "0.1.0"
-source = "git+https://github.com/WarRaft/storm-rs#bf710586f2f3e91192aa178c696e1ece79a3e758"
+source = "git+https://github.com/WarRaft/storm-rs#577ae9e31ea643bc6c13b459e61f3e6da77d7923"
 dependencies = [
  "byteorder",
  "bzip2",
@@ -3619,10 +3638,15 @@ dependencies = [
 name = "wc3-build"
 version = "0.1.0"
 dependencies = [
+ "blp",
+ "bni-rs",
  "doo-rs",
+ "image",
  "jass-rs",
  "jass-vm",
+ "mdx-rs",
  "parser-rs",
+ "sha2 0.10.9",
  "slk-rs",
  "w3abdhqtu-rs",
  "w3c-rs",
@@ -3651,16 +3675,20 @@ dependencies = [
  "crc32fast",
  "env_logger",
  "iced-x86",
+ "jass-state",
  "jass-vm",
  "libc",
  "log",
+ "md-5",
  "memmap2",
  "objc2 0.5.3",
  "pollster",
  "raw-window-handle",
+ "rsa",
  "rustc-hash 2.1.3",
  "serde",
  "serde_json",
+ "sha1",
  "storm-rs",
  "swash",
  "symphonia",
