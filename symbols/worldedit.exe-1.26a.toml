@@ -416,6 +416,26 @@ name = "Unit::Snap"
 about = "(height, width of its texture, angle, place): the 64 grid from the map's corner, 32 off where half a side is odd; the angle 270. Buildings and start locations"
 
 [[function]]
+at = 0x5395F0
+name = "Doodad::Snap"
+about = "(width, height of its texture, keep a square's angle, id, layer, swap, angle, place): a destructable always, a doodad with a texture only: the 64 grid (128 for category C), half a step off where the side is odd in steps; the angle to a quarter with a texture, fixedRot where the type has it"
+
+[[function]]
+at = 0x53B780
+name = "Doodads::Settle"
+about = "Doodad::Snap of a thing"
+
+[[function]]
+at = 0x4EEE90
+name = "DoodadTypes::IsCliff"
+about = "category C (none, or no such doodad: the id's third letter)"
+
+[[function]]
+at = 0x4DAE10
+name = "DestructableTypes::Has"
+about = "whether the id is a destructable's"
+
+[[function]]
 at = 0x5430A0
 name = "Units::Settle"
 about = "an item's angle, a building's and a start location's Unit::Snap"
