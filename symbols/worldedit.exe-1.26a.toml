@@ -491,3 +491,90 @@ about = "(rectangle, layers, mask): has a cell of it one of the layers"
 [[function]]
 at = 0x52DF20
 name = "World::InBounds"
+
+[[function]]
+at = 0x5E90E0
+name = "Special::Of"
+about = "a type's special doodad: its pathing texture read"
+
+[[function]]
+at = 0x5E9360
+name = "Special::LayerAt"
+about = "(corner x, y): the layer it needs, by the texture's alpha: 0-10 0, 120-130 1, 250 up 2, else -1 any"
+
+[[function]]
+at = 0x5E94D0
+name = "Terrain::SpecialCellsChanged"
+about = "marks its cells to be drawn again"
+
+[[function]]
+at = 0x5E95B0
+name = "Terrain::SaveSpecials"
+about = "war3map.doo's second list"
+
+[[function]]
+at = 0x5E96D0
+name = "Terrain::SpecialFits"
+about = "on the map, no layer past the highest"
+
+[[function]]
+at = 0x5E97F0
+name = "Specials::Conflict"
+about = "whether two overlap, or need other layers of a corner"
+
+[[function]]
+at = 0x5E9AB0
+name = "Terrain::BesideSpecial"
+about = "whether a corner is of a special doodad's cell"
+
+[[function]]
+at = 0x5E9BD0
+name = "Terrain::ShapeToSpecial"
+about = "its corners to its layers, no ramps"
+
+[[function]]
+at = 0x5EA1E0
+name = "Terrain::RemoveSpecial"
+
+[[function]]
+at = 0x5EA2D0
+name = "Terrain::DropSpecials"
+about = "those whose ground has another shape now, after an edit"
+
+[[function]]
+at = 0x5EA530
+name = "Terrain::MoveSpecials"
+about = "the map resized"
+
+[[function]]
+at = 0x5EA710
+name = "Terrain::PutSpecial"
+
+[[function]]
+at = 0x5EA960
+name = "Terrain::DrawSpecial"
+about = "as a cliff: its middle's model lifted by the ground, its bottom left corner's cliff texture"
+
+[[function]]
+at = 0x5EABA0
+name = "Terrain::PutSpecialAt"
+about = "its middle at a place: an even side round a corner, an odd one round a cell"
+
+[[function]]
+at = 0x577CA0
+name = "Terrain::CellLayers"
+about = "a cell's lowest and highest layer"
+
+[[function]]
+at = 0x577D90
+name = "Terrain::BesideCliff"
+
+[[function]]
+at = 0x577F90
+name = "Terrain::CellCliffTexture"
+about = "the first of its corners not 15, then of those two around, else 0"
+
+[[function]]
+at = 0x5787E0
+name = "Terrain::CliffTiles"
+about = "the ground tile of each corner beside a cliff, a ramp, a special doodad"
