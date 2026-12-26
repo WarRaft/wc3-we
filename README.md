@@ -7,9 +7,11 @@ the map's files), in place of guesses from maps.
 
 ## At a glance
 
-- `wc3-we save [--over <archive.mpq>] <the game's folder> <map> <to>`: the map
+- `wc3-we save [--shadows] [--over <archive.mpq>] <the game's folder> <map> <to>`: the map
   opened and saved by World Editor (about 10 s; a big one 40; four minutes for
-  CruiserCommand). `--over`: an archive whose files go over the game's (a
+  CruiserCommand). `--shadows`: `war3map.shd` made anew first (Calculate
+  Shadows and Save Map), 3 to 15 minutes a map: give it `WC3WE_TIMEOUT`;
+  billboards cast none, there being no camera for them to face. `--over`: an archive whose files go over the game's (a
   changed editor's `UI\TriggerData.txt`). Nothing is written in the game's
   folder: the editor runs in a temporary one, the game's files linked.
 - `WC3WE_TIMEOUT`: seconds it's given (600). `RUST_LOG=wc3_we=info`: its
@@ -21,7 +23,7 @@ the map's files), in place of guesses from maps.
   Editor saves only as a `.w3x`: what `<to>` then holds, whatever its name.
 
 - A whole check of our tools by it: `wc3 check-we` (wc3-rs), by MCP
-  `map_check_we`; they find it in PATH, by `WC3_WE`, or in wc3's data folder
+  `map_check_we` (`--shadows`: the shadows too); they find it in PATH, by `WC3_WE`, or in wc3's data folder
   (`~/Library/Application Support/wc3/wc3-we`, a link).
 
 ## Rules

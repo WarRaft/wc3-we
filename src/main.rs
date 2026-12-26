@@ -10,12 +10,17 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use wc3_run::cpu::Cpu;
 use wc3_run::{cpu, hook, loader, mem, win};
 
-const USAGE: &str = "wc3-we save [--over <archive.mpq>] <the game's folder> <map> <to>   the map opened and saved by World Editor; the archive's files over the game's (a changed editor's UI\\TriggerData.txt)";
+const USAGE: &str = "wc3-we save [--shadows] [--over <archive.mpq>] <the game's folder> <map> <to>   the map opened and saved by World Editor; --shadows: its war3map.shd made anew first (Calculate Shadows and Save Map); --over: the archive's files over the game's (a changed editor's UI\\TriggerData.txt)";
 
 fn main() {
     env_logger::init();
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+    let mut args: Vec<&str> = args.iter().map(String::as_str).collect();
+    if args.get(1) == Some(&"--shadows") {
+        args.remove(1);
+        // Read by the process the editor runs in. No other thread is there yet.
+        unsafe { std::env::set_var(SHADOWS, "1") };
+    }
     let done = match args[..] {
         ["save", game, map, to] => save(Path::new(game), Path::new(map), Path::new(to), None),
         ["save", "--over", over, game, map, to] => save(Path::new(game), Path::new(map), Path::new(to), Some(Path::new(over))),
@@ -28,6 +33,9 @@ fn main() {
         std::process::exit(1);
     }
 }
+
+/// Set: the shadow map made anew before the save.
+const SHADOWS: &str = "WC3WE_SHADOWS";
 
 /// Runs this program on the sandbox `dir`, waits for it no longer than
 /// WC3WE_TIMEOUT seconds (600).
@@ -106,6 +114,9 @@ mod at {
     /// `CWorld`: a map opened (path, 0), saved (path).
     pub const WORLD_OPEN: u32 = 0x51_3350;
     pub const WORLD_SAVE: u32 = 0x51_1160;
+    /// `CWorld::Terrain`, `CTerrain::MakeShadows` (`thiscall`).
+    pub const WORLD_TERRAIN: u32 = 0x51_0F60;
+    pub const SHADOWS_MAKE: u32 = 0x5A_4280;
     /// `CArchiveManager::Open` (a `fastcall` of one argument).
     pub const ARCHIVES: u32 = 0x4C_D2D0;
     /// `CTriggers::CheckSyntax` (`thiscall` (trigger or 0), not 0 when
@@ -197,6 +208,13 @@ fn save_in(dir: &Path, from: &str, to: &str) -> Result<(), String> {
         log::info!("opening {from}");
         if hook::call_fast(cpu, at::WORLD_OPEN, world, 0, &[guest(&from), 0]) == 0 {
             return Err("World Editor didn't open the map".to_string());
+        }
+        if std::env::var_os(SHADOWS).is_some() {
+            log::info!("making the shadow map");
+            let terrain = hook::call_fast(cpu, at::WORLD_TERRAIN, world, 0, &[]);
+            if hook::call_fast(cpu, at::SHADOWS_MAKE, terrain, 0, &[]) == 0 {
+                return Err("World Editor didn't make the shadow map".to_string());
+            }
         }
         log::info!("saving {to}");
         if hook::call_fast(cpu, at::WORLD_SAVE, world, 0, &[guest(&to)]) != 0 {

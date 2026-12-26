@@ -578,3 +578,173 @@ about = "the first of its corners not 15, then of those two around, else 0"
 at = 0x5787E0
 name = "Terrain::CliffTiles"
 about = "the ground tile of each corner beside a cliff, a ramp, a special doodad"
+
+[[function]]
+at = 0x5A4280
+name = "Terrain::MakeShadows"
+about = "war3map.shd: heights, the terrain's shadows, the doodads'"
+
+[[function]]
+at = 0x5A37C0
+name = "Terrain::ShadowHeights"
+about = "fastcall: a height a shadow cell, of what's drawn there"
+
+[[function]]
+at = 0x5A3B20
+name = "Terrain::ShadowOfTerrain"
+about = "the heights walked toward the sun"
+
+[[function]]
+at = 0x5A3990
+name = "Terrain::ShadowWalk"
+about = "one cell's walk over the heights"
+
+[[function]]
+at = 0x5A3660
+name = "Terrain::ShadowOfDoodads"
+about = "the chunks toward the sun; at 0x5A3698 the row's reach is counted from the column (a slip)"
+
+[[function]]
+at = 0x5A3270
+name = "Terrain::CellShaded"
+about = "one cell against the doodads near"
+
+[[function]]
+at = 0x5A2EE0
+name = "Terrain::Sun"
+about = "MiscData's [Light] Direction"
+
+[[function]]
+at = 0x5347C0
+name = "Doodad::MeetsRay"
+about = "its ball first, then its triangles"
+
+[[function]]
+at = 0x52F520
+name = "Doodad::Lean"
+about = "on the plane of three ground points at visRadius"
+
+[[function]]
+at = 0x4BDE30
+name = "LimitLean"
+about = "maxPitch and maxRoll taken as radians; below 0 a turn of its own"
+
+[[function]]
+at = 0x4BFC70
+name = "PlaneNormal"
+
+[[function]]
+at = 0x4BEF50
+name = "PlaneAxes"
+
+[[function]]
+at = 0x53A9F0
+name = "Doodad::MaxPitch"
+
+[[function]]
+at = 0x53AA30
+name = "Doodad::MaxRoll"
+
+[[function]]
+at = 0x53AA70
+name = "Doodad::VisRadius"
+
+[[function]]
+at = 0x47ABB0
+name = "RayInStrips"
+about = "the nearest triangle along a line, one behind its start too; u + v compared unrounded at 0x47AB32"
+
+[[function]]
+at = 0x47A7A0
+name = "RayInBox"
+
+[[function]]
+at = 0x47B500
+name = "Normalize"
+
+[[function]]
+at = 0x6D3DC0
+name = "Matrix::Point"
+
+[[function]]
+at = 0x6D3BA0
+name = "Matrix::Product"
+
+[[function]]
+at = 0x6D4AF0
+name = "Matrix::Rotation"
+
+[[function]]
+at = 0x5DA0D0
+name = "Chunk::Box"
+
+[[function]]
+at = 0x5DA500
+name = "Chunk::MeetsRay"
+about = "its ground, its cliffs, its special doodads"
+
+[[function]]
+at = 0x577360
+name = "CliffVariation"
+about = "round and round the shape's models, 4 at most"
+
+[[function]]
+at = 0x57D290
+name = "Terrain::MakeChunkCliffs"
+about = "each tile's cliff or ramp's side, the special doodads', then merged"
+
+[[function]]
+at = 0x57D170
+name = "Terrain::PutCliff"
+
+[[function]]
+at = 0x582F00
+name = "Terrain::PutRampSide"
+
+[[function]]
+at = 0x582D10
+name = "Terrain::ShapeRampSide"
+
+[[function]]
+at = 0x57B190
+name = "Cliff::Shape"
+
+[[function]]
+at = 0x57C610
+name = "Terrain::MergeCliffs"
+about = "a chunk's one-tile cliffs into one mesh; the shadows of maps show it isn't done where they're made"
+
+[[function]]
+at = 0x57BF90
+name = "Cliff::IsMergeable"
+about = "of one tile, each geoset of one layer"
+
+[[function]]
+at = 0x578180
+name = "Terrain::CliffAt"
+about = "the first piece over a tile; a special doodad's by its own tile"
+
+[[function]]
+at = 0x57BED0
+name = "Cliff::MeetsRay"
+
+[[function]]
+at = 0x5791C0
+name = "Terrain::HasCliff"
+
+[[function]]
+at = 0x5817A0
+name = "Terrain::IsRampCell"
+
+[[function]]
+at = 0x577C10
+name = "Terrain::LayersDiffer"
+
+[[function]]
+at = 0x581C40
+name = "Terrain::RampSide"
+about = "its letters' row in the table at 0x7C45F8"
+
+[[function]]
+at = 0x5EAE00
+name = "Terrain::DrawSpecials"
