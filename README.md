@@ -10,7 +10,7 @@ the map's files), in place of guesses from maps.
 - `wc3-we save [--shadows] [--over <archive.mpq>] <the game's folder> <map> <to>`: the map
   opened and saved by World Editor (about 10 s; a big one 40; four minutes for
   CruiserCommand). `--shadows`: `war3map.shd` made anew first (Calculate
-  Shadows and Save Map), 3 to 15 minutes a map: give it `WC3WE_TIMEOUT`;
+  Shadows and Save Map), 3 to 45 minutes a map: give it `WC3WE_TIMEOUT`;
   billboards cast none, there being no camera for them to face. `--over`: an archive whose files go over the game's (a
   changed editor's `UI\TriggerData.txt`). Nothing is written in the game's
   folder: the editor runs in a temporary one, the game's files linked.
